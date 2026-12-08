@@ -36,6 +36,9 @@ app.use("/uploads", express.static(path.resolve("uploads")));
 
 app.use("/api", routes);
 app.use(notFound);
+app.get("/", (req, res) => {
+  res.status(200).json({ success: true, message: "Server is running" });
+});
 app.use(errorHandler);
 
 export default app;
